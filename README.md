@@ -1,0 +1,57 @@
+# Fourier series: a Verso Blueprint
+
+A [Verso Blueprint](https://github.com/leanprover/verso-blueprint) about
+Fourier series, with two goals:
+
+- **Fourier's solution of the heat equation** (`thm:fourier-heat`): for any
+  initial temperature in L²(0, π), the series
+  u(x, t) = Σ bₖ e^(−k²t) sin kx solves the heat equation on a rod whose ends
+  are held at 0, and tends to the initial temperature in L² as t → 0⁺.
+- **The Gibbs phenomenon** (`thm:gibbs`): the partial sums of the square wave
+  overshoot its jump by (2/π)·Si(π) − 1 ≈ 0.179, about 8.95% of the jump,
+  however many terms they keep.
+
+The foundations (Fourier coefficients, orthonormality, L² convergence,
+Parseval's identity) are already in Mathlib, and the Mathlib chapter links to
+them. The steps between them and the goals are written in prose and are open
+to be formalized. The page also runs Lean in the reader's browser: partial sums
+of the square wave on a canvas and the heat equation as a 3D surface, through
+[verso-run](https://github.com/ejgallego/verso-run).
+
+## Chapters
+
+| File | Chapter | State |
+|---|---|---|
+| `blueprint/VersoFourier/SquareWave.lean` | The square wave | Lean on `Float`, two lemmas by `simp`, a Rust realization; no Mathlib |
+| `blueprint/VersoFourier/MathlibFourier.lean` | Fourier analysis in Mathlib | complete: every node is a Mathlib declaration |
+| `blueprint/VersoFourier/Heat.lean` | Goal: the heat equation | prose: the goal and its steps |
+| `blueprint/VersoFourier/Gibbs.lean` | Goal: the Gibbs phenomenon | prose: the goal and its steps |
+| `computed/FourierComputed.lean` | Fourier series, computed | runnable plots |
+| `blueprint/VersoFourier.lean` | top-level file | goals, progress summary, dependency graph |
+
+`VersoFourierMain.lean` renders the site; `resources/FourierResources.lean`
+embeds the browser runtime for the runnable chapter.
+
+## Build
+
+Install [elan](https://github.com/leanprover/elan), then:
+
+```sh
+lake exe cache get        # Mathlib's prebuilt files
+lake build
+lake exe vbp build
+python3 -m http.server 8000 --bind 127.0.0.1 --directory _out/site/html-multi
+```
+
+## Versions
+
+Lean v4.37.0-rc2, VersoBlueprint `6586cbbf` (`v4.37.0`), verso-run `f9951cdf`,
+Mathlib `0c200c9b` (`v4.37.0-rc2`). `subverso` is pinned explicitly to the
+revision VersoBlueprint was validated with.
+
+## Origin
+
+This blueprint grew out of the live demo at the Lean FRO all-hands on
+2026-12-14, where its nodes were revealed step by step in VS Code. That demo
+needs the Blueprint infoview panel, which is not yet in a VersoBlueprint
+release, so it is not part of this repository yet.
