@@ -1,7 +1,8 @@
 # Fourier series: a Verso Blueprint
 
 A [Verso Blueprint](https://github.com/leanprover/verso-blueprint) about
-Fourier series, with two goals:
+Fourier series, with two goals. The rendered site is at
+<https://ejgallego.github.io/verso-fourier/>.
 
 - **Fourier's solution of the heat equation** (`thm:fourier-heat`): for any
   initial temperature in L²(0, π), the series
@@ -42,6 +43,10 @@ lake build
 lake exe vbp build
 python3 -m http.server 8000 --bind 127.0.0.1 --directory _out/site/html-multi
 ```
+
+`scripts/ci-pages.sh` runs the same steps and checks the output; the
+`Blueprint Pages` workflow runs it on every push and pull request, and deploys
+the site from `main`.
 
 ## Versions
 
