@@ -17,6 +17,11 @@ theorem for a rod of length $`\pi` whose ends are held at temperature $`0`, and
 breaks the proof into steps that use the Mathlib chapter. The goal is
 {bpref "thm:fourier-heat"}[]. Throughout, $`f \in L^2(0, \pi)` is real-valued.
 
+Fourier solves the same problem for a ring, where the conditions at the ends are
+periodic instead of zero (Article 240 of his book): there the series has cosines as
+well as sines, and each term decays like $`e^{-k^2 t}`. The source chips below point
+to that passage.
+
 :::definition "def:heat-problem"
 The *heat problem* with initial temperature $`f` asks for
 $`u : [0, \pi] \times (0, \infty) \to \mathbb{R}` such that
@@ -26,6 +31,12 @@ $`u(\cdot, t) \to f` in $`L^2(0, \pi)` as $`t \to 0^+`.
 :::
 
 :::definition "def:sine-coefficients"
+%%%
+source := {
+  document := "fourier-1822"
+  spans := #[{ page := "186", citation := "Art. 220" }]
+}
+%%%
 The *sine coefficients* of $`f` are
 $`b_k = \frac{2}{\pi} \int_0^\pi f(x) \sin kx \, dx` for $`k \ge 1`. If $`F` is
 the odd $`2\pi`-periodic extension of $`f`, then $`b_k = 2i\,\hat F(k)`, where
@@ -34,16 +45,26 @@ $`\hat F` are the Fourier coefficients on the circle of length $`2\pi`.
 :::
 
 :::lemma_ "lem:sine-parseval"
-$`\sum_{k \ge 1} b_k^2 = \frac{2}{\pi} \int_0^\pi f(x)^2 \, dx`, and
-$`f = \sum_{k \ge 1} b_k \sin kx` in $`L^2(0, \pi)`.
+*Parseval's identity for sine series.*
+$`\sum_{k \ge 1} b_k^2 = \frac{2}{\pi} \int_0^\pi f(x)^2 \, dx`.
 {uses "def:sine-coefficients"}[]
 :::
 
 :::proof "lem:sine-parseval"
-Apply Parseval {uses "mathlib:parseval_identity"}[] and the $`L^2` expansion
-{uses "mathlib:fourier_series_l2"}[] to the odd extension $`F`. Since $`F` is odd,
-$`\hat F(0) = 0` and $`|\hat F(-k)| = |\hat F(k)| = |b_k| / 2`, and
+Apply Parseval {uses "mathlib:parseval_identity"}[] to the odd extension $`F`.
+Since $`F` is odd, $`\hat F(0) = 0` and $`|\hat F(-k)| = |\hat F(k)| = |b_k| / 2`, and
 $`\frac{1}{2\pi} \int_{-\pi}^{\pi} F^2 = \frac{1}{\pi} \int_0^\pi f^2`.
+:::
+
+:::lemma_ "lem:sine-expansion"
+$`f = \sum_{k \ge 1} b_k \sin kx` in $`L^2(0, \pi)`.
+{uses "def:sine-coefficients"}[]
+:::
+
+:::proof "lem:sine-expansion"
+Apply the $`L^2` expansion {uses "mathlib:fourier_series_l2"}[] to the odd extension
+$`F` and pair the terms for $`k` and $`-k`: since $`\hat F(-k) = -\hat F(k)` and
+$`b_k = 2i\,\hat F(k)`, their sum is $`b_k \sin kx`.
 :::
 
 :::corollary "cor:odd-basel"
@@ -59,6 +80,12 @@ $`\sum_{k\ \mathrm{odd}} \frac{16}{\pi^2 k^2} = \frac{2}{\pi} \cdot \pi = 2`.
 :::
 
 :::definition "def:heat-series"
+%%%
+source := {
+  document := "fourier-1822"
+  spans := #[{ page := "216", citation := "Art. 240" }]
+}
+%%%
 The *heat series* of $`f` is
 $`u(x, t) = \sum_{k \ge 1} b_k \, e^{-k^2 t} \sin kx`.
 {uses "def:sine-coefficients"}[]
@@ -101,13 +128,20 @@ $`\| u(\cdot, t) - f \|_{L^2(0, \pi)} \to 0` as $`t \to 0^+`.
 :::
 
 :::proof "lem:heat-initial"
-By {uses "lem:sine-parseval"}[],
+The sine coefficients of $`u(\cdot, t) - f` are $`b_k (e^{-k^2 t} - 1)`, so by
+{uses "lem:sine-expansion"}[] and {uses "lem:sine-parseval"}[],
 $`\| u(\cdot, t) - f \|^2 = \frac{\pi}{2} \sum_{k \ge 1} b_k^2 (1 - e^{-k^2 t})^2`.
 Each term tends to $`0` and is at most $`b_k^2`, which is summable; conclude by
 dominated convergence.
 :::
 
 :::theorem "thm:fourier-heat"
+%%%
+source := {
+  document := "fourier-1822"
+  spans := #[{ page := "216", citation := "Art. 240" }]
+}
+%%%
 *Fourier's theorem (goal).* For every $`f \in L^2(0, \pi)`, the heat series of
 $`f` solves the heat problem.
 {uses "def:heat-problem"}[] {uses "lem:heat-pde"}[] {uses "lem:heat-initial"}[]

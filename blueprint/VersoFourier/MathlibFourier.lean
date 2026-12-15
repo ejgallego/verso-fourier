@@ -67,7 +67,7 @@ each basis coordinate is identified with `AddCircle.fourierCoeff` (`AddCircle.fo
 Verified in Mathlib as `AddCircle.hasSum_fourier_series_L2`.
 :::
 
-:::theorem "mathlib:parseval_identity" (parent := "mathlib_fourier") (lean := "AddCircle.tsum_sq_fourierCoeff")
+:::theorem "mathlib:parseval_identity" (parent := "mathlib_fourier") (lean := "AddCircle.tsum_sq_fourierCoeff, AddCircle.hasSum_sq_fourierCoeff, AddCircle.hasSum_sq_fourierCoeffOn")
 *Parseval's identity.* For every $`f \in L^2(\mathbb{R}/T\mathbb{Z}, \mathbb{C})`, the
 $`\ell^2`-energy of the Fourier coefficients {uses "mathlib:fourier_coeff"}[] equals the
 $`L^2`-energy of $`f`:
@@ -78,7 +78,9 @@ $$`\sum_{n \in \mathbb{Z}} |\hat{f}(n)|^2 = \int_{\mathbb{R}/T\mathbb{Z}} |f(t)|
 Since {uses "mathlib:fourier_hilbert_basis"}[] is an isometric isomorphism onto
 $`\ell^2(\mathbb{Z}, \mathbb{C})`, the squared norm of the coefficient sequence equals
 $`\|f\|_{L^2}^2`. Verified in Mathlib as `AddCircle.tsum_sq_fourierCoeff`
-(from `AddCircle.hasSum_sq_fourierCoeff`).
+(from `AddCircle.hasSum_sq_fourierCoeff`). The interval form
+`AddCircle.hasSum_sq_fourierCoeffOn`, for a function square-integrable on
+$`(a, b]`, is the one the sine series of the next chapter use.
 :::
 
 :::corollary "mathlib:fourier_series_uniform" (parent := "mathlib_fourier") (lean := "AddCircle.hasSum_fourier_series_of_summable")

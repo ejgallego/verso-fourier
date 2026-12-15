@@ -1,6 +1,7 @@
 import VersoManual
 import VersoBlueprint
 import VersoFourier.SquareWave
+import VersoFourier.Bibliography
 
 open Verso.Genre
 open Verso.Genre.Manual
@@ -16,6 +17,10 @@ does not shrink as more terms are added: the plot in the computed chapter shows
 about $`9\%` of the jump for every $`n`. The goal of this chapter is
 {bpref "thm:gibbs"}[], which computes the limit exactly. Since $`S_{2m} = S_{2m-1}`,
 it is enough to study $`S_{2m-1}`.
+
+The phenomenon is named after {Informal.citet gibbs1899}[], who corrected his earlier letter
+{Informal.citet gibbs1898}[] to describe the overshoot, but {Informal.citet wilbraham1848}[] had
+already computed it; see {Informal.citet hewitt1979}[] for the history.
 
 :::definition "def:sine-integral"
 The *sine integral* is $`\operatorname{Si}(x) = \int_0^x \frac{\sin t}{t} \, dt`.
@@ -62,9 +67,28 @@ on $`(0, \pi]`, and $`\sin s / s` is bounded there.
 :::
 
 :::theorem "thm:gibbs"
+%%%
+source := {
+  document := "gibbs-1899"
+  spans := #[{ page := "606", citation := "Nature 59, p. 606" }]
+}
+%%%
 *Gibbs phenomenon (goal).* $`\max_{0 < x < \pi} S_n(x) \to \frac{2}{\pi}
 \operatorname{Si}(\pi) \approx 1.17898` as $`n \to \infty`. The overshoot above
 $`1` is about $`8.95\%` of the jump $`2`, so the convergence of $`S_n` to the
 square wave is not uniform near $`0`, unlike {bpref "thm:fourier-square"}[].
 {uses "lem:first-peak"}[] {uses "lem:peak-limit"}[]
+:::
+
+:::proof "thm:gibbs"
+%%%
+source := {
+  document := "wilbraham-1848"
+  spans := #[{ page := "198", citation := "pp. 198–201" }]
+}
+%%%
+By {uses "lem:first-peak"}[], the maximum of $`S_{2m-1}` on $`(0, \pi)` is
+$`S_{2m-1}(\frac{\pi}{2m})`, and by {uses "lem:peak-limit"}[] it tends to
+$`\frac{2}{\pi} \operatorname{Si}(\pi)`. A certified numerical bound on
+$`\operatorname{Si}(\pi)` gives the decimal value.
 :::

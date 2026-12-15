@@ -1,5 +1,7 @@
 import VersoManual
 import VersoBlueprint
+import FourierFormal
+import VersoFourier.Bibliography
 
 open Verso Genre Manual Informal
 set_option linter.verso.markup.codeBlock false
@@ -12,8 +14,15 @@ tag := "square-wave"
 
 The running example is the simplest discontinuous function, the square wave.
 Its coefficients have closed forms, so its partial sums can be computed, plotted
-and reimplemented. This chapter needs no Mathlib: its Lean code runs on `Float`
-and its lemmas are proved by `simp`.
+and reimplemented.
+
+Several nodes here have more than one realization. The Lean panel inside each node
+shows its formal realization over the reals: a declaration of the `FourierFormal`
+library, attached to the node by an `@[blueprint "…"]` attribute. The graph edges
+between these declarations are inferred from their proofs. The panels titled
+"Lean code for…" further down are a second realization on `Float` and `Int`, which
+the computed chapter runs in the browser, and the partial sum also has a Rust
+version.
 
 :::definition "def:square-wave"
 The *square wave* is the $`2\pi`-periodic function
@@ -23,19 +32,46 @@ $`-1` on $`(-\pi, 0)`.
 
 :::definition "def:coefficients"
 The *Fourier sine coefficients* of the square wave are
-$`b_k = \frac{2}{\pi} \int_0^\pi \sin kx \, dx = \frac{c_k}{\pi k}`, where the
-integer $`c_k` is $`4` when $`k` is odd and $`0` when $`k` is even.
+$`b_k = \frac{2}{\pi} \int_0^\pi \operatorname{sq}(x) \sin kx \, dx`. Their
+numerators are the integers $`c_k`, equal to $`4` when $`k` is odd and to $`0` when
+$`k` is even.
 {uses "def:square-wave"}[]
 :::
 
+:::lemma_ "lem:square-coefficients"
+%%%
+source := {
+  document := "fourier-1822"
+  spans := #[{ page := "188", citation := "Art. 222" }]
+}
+%%%
+$`b_k = \frac{c_k}{\pi k}` for every $`k \ge 1`.
+{uses "def:coefficients"}[]
+:::
+
+:::proof "lem:square-coefficients"
+%%%
+source := {
+  document := "fourier-1822"
+  spans := #[{ page := "188", citation := "Art. 222" }]
+}
+%%%
+The square wave is $`1` on $`(0, \pi)`, so
+$`b_k = \frac{2}{\pi} \int_0^\pi \sin kx \, dx = \frac{2}{\pi} \cdot
+\frac{1 - \cos k\pi}{k}`, and $`1 - \cos k\pi = 1 - (-1)^k` is $`2` for odd $`k` and
+$`0` for even $`k`.
+:::
+
 :::lemma_ "lem:even-vanish"
-Only odd harmonics appear: $`c_{2k} = 0` and $`c_{2k+1} = 4` for every $`k`.
+Only odd harmonics appear: $`c_{2k} = 0` and $`c_{2k+1} = 4` for every $`k`, so
+$`b_{2k} = 0` and $`b_{2k+1} = \frac{4}{\pi (2k + 1)}`.
 {uses "def:coefficients"}[]
 :::
 
 :::proof "lem:even-vanish"
 By parity, $`2k \bmod 2 = 0` whereas $`(2k + 1) \bmod 2 = 1`, so the piecewise
-definition of $`c_k` evaluates directly to $`0` and $`4`.
+definition of $`c_k` evaluates directly to $`0` and $`4`; then apply
+{uses "lem:square-coefficients"}[].
 :::
 
 :::definition "def:partial-sum"
@@ -93,7 +129,19 @@ def partialSumLean (n : Nat) (x : Float) : Float := Id.run do
 ```
 
 :::theorem "thm:fourier-square"
+%%%
+source := {
+  document := "fourier-1822"
+  spans := #[
+    { page := "143", citation := "Art. 177" },
+    { page := "189", citation := "Art. 222" }
+  ]
+}
+%%%
 For every $`x` that is not a multiple of $`\pi`, the partial sums converge to
 the square wave: $`S_n(x) \to \operatorname{sq}(x)`.
 {uses "def:partial-sum"}[] {uses "lem:even-vanish"}[]
 :::
+
+Fourier states this convergence and leaves the proof to the reader; the first proof,
+for a class of functions that includes the square wave, is {Informal.citet dirichlet1829}[].

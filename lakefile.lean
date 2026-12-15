@@ -12,6 +12,13 @@ package «verso-fourier» where
   leanOptions := #[⟨`weak.verso.blueprint.project, "VersoFourier"⟩,
     ⟨`weak.verso.blueprint.policies, "[{\"kind\":\"formalization\",\"sourceOrigin\":\"VersoFourier\",\"sourceFormat\":\"verso\",\"targetOrigin\":\"VersoFourier\",\"targetFormat\":\"lean\"}]"⟩]
 
+/-- The formal layer: Mathlib definitions and proofs, tagged with `@[blueprint]`. -/
+lean_lib FourierFormal where
+  srcDir := "formal"
+  roots := #[`FourierFormal]
+  globs := #[.andSubmodules `FourierFormal]
+  requiresModuleSystem := false
+
 /-- The runnable chapter: plots computed by Lean in the reader's browser. -/
 lean_lib FourierComputed where
   srcDir := "computed"

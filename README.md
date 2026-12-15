@@ -14,21 +14,39 @@ Fourier series, with two goals. The rendered site is at
 
 The foundations (Fourier coefficients, orthonormality, L² convergence,
 Parseval's identity) are already in Mathlib, and the Mathlib chapter links to
-them. The steps between them and the goals are written in prose and are open
-to be formalized. The page also runs Lean in the reader's browser: partial sums
-of the square wave on a canvas and the heat equation as a 3D surface, through
+them. The steps between them and the goals are written in prose. The first of
+them are formalized: Parseval's identity for sine series, the coefficients of the
+square wave, and 1 + 1/9 + 1/25 + ⋯ = π²/8 (`cor:odd-basel`). The rest are open.
+The page also runs Lean in the reader's browser: partial sums of the square wave
+on a canvas and the heat equation as a 3D surface, through
 [verso-run](https://github.com/ejgallego/verso-run).
+
+The blueprint also shows the Verso tooling at work:
+
+- **Formal layer.** `formal/` is an ordinary Mathlib library. Its declarations
+  carry `@[blueprint "label"]` attributes that attach them to the nodes of the
+  chapters, and `autoDeps` infers the graph edges between them from the proofs.
+- **Several realizations per node.** The square wave and its partial sums also
+  have `Float` Lean code, which runs in the browser, and a Rust version.
+- **Sources and citations.** Nodes taken from Fourier's book or from the papers
+  on the Gibbs phenomenon carry source chips; the papers are in a bibliography.
 
 ## Chapters
 
 | File | Chapter | State |
 |---|---|---|
-| `blueprint/VersoFourier/SquareWave.lean` | The square wave | Lean on `Float`, two lemmas by `simp`, a Rust realization; no Mathlib |
+| `blueprint/VersoFourier/SquareWave.lean` | The square wave | complete except pointwise convergence; formal and `Float` Lean, Rust |
 | `blueprint/VersoFourier/MathlibFourier.lean` | Fourier analysis in Mathlib | complete: every node is a Mathlib declaration |
-| `blueprint/VersoFourier/Heat.lean` | Goal: the heat equation | prose: the goal and its steps |
+| `blueprint/VersoFourier/Heat.lean` | Goal: the heat equation | sine coefficients, Parseval and π²/8 formalized; the heat equation in prose |
 | `blueprint/VersoFourier/Gibbs.lean` | Goal: the Gibbs phenomenon | prose: the goal and its steps |
 | `computed/FourierComputed.lean` | Fourier series, computed | runnable plots |
-| `blueprint/VersoFourier.lean` | top-level file | goals, progress summary, dependency graph |
+| `blueprint/VersoFourier/Sources.lean` | Sources | source documents and bibliography |
+| `blueprint/VersoFourier.lean` | top-level file | goals, how the blueprint is built, progress summary, dependency graph |
+
+| File | Formal layer |
+|---|---|
+| `formal/FourierFormal/SineSeries.lean` | sine coefficients, the odd extension, Parseval's identity for sine series |
+| `formal/FourierFormal/SquareWave.lean` | the square wave, its coefficients, π²/8 |
 
 `VersoFourierMain.lean` renders the site; `resources/FourierResources.lean`
 embeds the browser runtime for the runnable chapter.
