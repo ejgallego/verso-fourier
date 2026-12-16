@@ -63,7 +63,8 @@ theorem squareCoeff_even_odd (k : ℕ) :
   · rw [squareCoeff_eq]; push_cast; simp [Nat.add_mod]
 
 /-- The sine coefficients of the constant `1` on `(0, π)` are those of the square wave. -/
-lemma sineCoeff_one (k : ℕ) : sineCoeff (fun _ => 1) k = squareCoeff k := by
+@[blueprint "lem:constant-coefficients" (docstring := false)]
+theorem sineCoeff_one (k : ℕ) : sineCoeff (fun _ => 1) k = squareCoeff k := by
   rw [squareCoeff, sineCoeff, sineCoeff,
     intervalIntegral.integral_congr (fun x hx => squareWave_mul_sin k hx)]
   simp

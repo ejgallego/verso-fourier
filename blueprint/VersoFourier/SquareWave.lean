@@ -2,6 +2,7 @@ import VersoManual
 import VersoBlueprint
 import FourierFormal
 import VersoFourier.Bibliography
+import VersoFourier.SineSeries
 
 open Verso Genre Manual Informal
 set_option linter.verso.markup.codeBlock false
@@ -13,8 +14,10 @@ tag := "square-wave"
 %%%
 
 The running example is the simplest discontinuous function, the square wave.
-Its coefficients have closed forms, so its partial sums can be computed, plotted
-and reimplemented.
+Its sine coefficients have closed forms, so its partial sums can be computed, plotted
+and reimplemented. They also give the first formalized result of the blueprint,
+$`1 + \frac{1}{9} + \frac{1}{25} + \cdots = \frac{\pi^2}{8}` ({bpref "cor:odd-basel"}[]),
+and the partial sums lead to the Gibbs chapter.
 
 Several nodes here have more than one realization. The Lean panel inside each node
 shows its formal realization over the reals: a declaration of the `FourierFormal`
@@ -31,20 +34,14 @@ $`-1` on $`(-\pi, 0)`.
 :::
 
 :::definition "def:coefficients"
-The *Fourier sine coefficients* of the square wave are
+The *Fourier sine coefficients* of the square wave are its sine coefficients
 $`b_k = \frac{2}{\pi} \int_0^\pi \operatorname{sq}(x) \sin kx \, dx`. Their
 numerators are the integers $`c_k`, equal to $`4` when $`k` is odd and to $`0` when
 $`k` is even.
-{uses "def:square-wave"}[]
+{uses "def:square-wave"}[] {uses "def:sine-coefficients"}[]
 :::
 
 :::lemma_ "lem:square-coefficients"
-%%%
-source := {
-  document := "fourier-1822"
-  spans := #[{ page := "188", citation := "Art. 222" }]
-}
-%%%
 $`b_k = \frac{c_k}{\pi k}` for every $`k \ge 1`.
 {uses "def:coefficients"}[]
 :::
@@ -72,6 +69,38 @@ $`b_{2k} = 0` and $`b_{2k+1} = \frac{4}{\pi (2k + 1)}`.
 By parity, $`2k \bmod 2 = 0` whereas $`(2k + 1) \bmod 2 = 1`, so the piecewise
 definition of $`c_k` evaluates directly to $`0` and $`4`; then apply
 {uses "lem:square-coefficients"}[].
+:::
+
+Fourier computes these coefficients for the constant function $`1` on $`(0, \pi)`,
+which agrees with the square wave there. The constant function is also the initial
+temperature of the cooling rod in the heat chapter.
+
+:::lemma_ "lem:constant-coefficients"
+%%%
+source := {
+  document := "fourier-1822"
+  spans := #[{ page := "188", citation := "Art. 222" }]
+}
+%%%
+The sine coefficients of the constant function $`1` on $`(0, \pi)` are those of the
+square wave.
+{uses "def:sine-coefficients"}[] {uses "def:coefficients"}[]
+:::
+
+:::proof "lem:constant-coefficients"
+Sine coefficients only integrate over $`(0, \pi)`, where
+{uses "def:square-wave"}[] is $`1`.
+:::
+
+:::corollary "cor:odd-basel"
+$`\sum_{k\ \mathrm{odd}} \frac{1}{k^2} = \frac{\pi^2}{8}`.
+:::
+
+:::proof "cor:odd-basel"
+By {uses "lem:constant-coefficients"}[] and {uses "lem:even-vanish"}[], the sine
+coefficients of $`f \equiv 1` are $`b_k = \frac{4}{\pi k}` for odd $`k` and $`0`
+otherwise. Then {uses "lem:sine-parseval"}[] reads
+$`\sum_{k\ \mathrm{odd}} \frac{16}{\pi^2 k^2} = \frac{2}{\pi} \cdot \pi = 2`.
 :::
 
 :::definition "def:partial-sum"
@@ -128,7 +157,7 @@ def partialSumLean (n : Nat) (x : Float) : Float := Id.run do
   return s
 ```
 
-:::theorem "thm:fourier-square"
+:::theorem "thm:fourier-square" (priority := "low") (effort := "large")
 %%%
 source := {
   document := "fourier-1822"
@@ -140,8 +169,16 @@ source := {
 %%%
 For every $`x` that is not a multiple of $`\pi`, the partial sums converge to
 the square wave: $`S_n(x) \to \operatorname{sq}(x)`.
-{uses "def:partial-sum"}[] {uses "lem:even-vanish"}[]
+{uses "def:partial-sum"}[] {uses "def:square-wave"}[]
+:::
+
+:::proof "thm:fourier-square"
+The square wave is piecewise smooth, and {uses "lem:even-vanish"}[] identifies
+$`S_n` with its Fourier partial sums, so this is a case of Dirichlet's theorem on
+the pointwise convergence of Fourier series.
 :::
 
 Fourier states this convergence and leaves the proof to the reader; the first proof,
 for a class of functions that includes the square wave, is {Informal.citet dirichlet1829}[].
+This blueprint keeps the theorem as background, marked low priority: neither goal
+needs it, and the Gibbs chapter studies the partial sums near the jump directly.

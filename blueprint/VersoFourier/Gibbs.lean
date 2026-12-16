@@ -42,7 +42,7 @@ $`\frac{\sin 2mx}{2 \sin x}`.
 :::lemma_ "lem:first-peak"
 On $`(0, \pi)` the maximum of $`S_{2m-1}` is attained at $`x = \frac{\pi}{2m}`
 (and at $`\pi - \frac{\pi}{2m}`).
-{uses "lem:partial-sum-integral"}[]
+{uses "def:partial-sum"}[]
 :::
 
 :::proof "lem:first-peak"
@@ -56,7 +56,7 @@ $`[\frac{\pi}{2}, \pi)`.
 :::lemma_ "lem:peak-limit"
 $`S_{2m-1}\!\left(\frac{\pi}{2m}\right) \to \frac{2}{\pi} \operatorname{Si}(\pi)`
 as $`m \to \infty`.
-{uses "lem:partial-sum-integral"}[] {uses "def:sine-integral"}[]
+{uses "def:partial-sum"}[] {uses "def:sine-integral"}[]
 :::
 
 :::proof "lem:peak-limit"
@@ -77,7 +77,7 @@ source := {
 \operatorname{Si}(\pi) \approx 1.17898` as $`n \to \infty`. The overshoot above
 $`1` is about $`8.95\%` of the jump $`2`, so the convergence of $`S_n` to the
 square wave is not uniform near $`0`, unlike {bpref "thm:fourier-square"}[].
-{uses "lem:first-peak"}[] {uses "lem:peak-limit"}[]
+{uses "def:partial-sum"}[] {uses "def:sine-integral"}[]
 :::
 
 :::proof "thm:gibbs"

@@ -1,7 +1,8 @@
 import VersoManual
 import VersoBlueprint
-import VersoFourier.SquareWave
 import VersoFourier.MathlibFourier
+import VersoFourier.SineSeries
+import VersoFourier.SquareWave
 import VersoFourier.Heat
 import VersoFourier.Gibbs
 import VersoFourier.Sources
@@ -22,15 +23,18 @@ This blueprint has two goals:
   wave overshoot its jump by about $`8.95\%`, however many terms they keep.
 
 The foundations, Fourier coefficients, orthonormality, $`L^2` convergence and
-Parseval's identity, are already in Mathlib, and the Mathlib chapter links to them.
-The steps between them and the goals are written in prose. The steps from
-Parseval's identity for sine series to
+Parseval's identity, are already in Mathlib, and the first chapter links to them.
+The sine-series chapter turns them into the sine expansions both goals use, and the
+square-wave chapter applies them to the running example. The steps from Mathlib to
 $`1 + \frac{1}{9} + \frac{1}{25} + \cdots = \frac{\pi^2}{8}`
-({bpref "cor:odd-basel"}[]) are also formalized; the rest are open.
-
-{include 0 VersoFourier.SquareWave}
+({bpref "cor:odd-basel"}[]), at the end of the square-wave chapter, are formalized.
+The steps from there to the goals are written in prose and are open.
 
 {include 0 VersoFourier.MathlibFourier}
+
+{include 0 VersoFourier.SineSeries}
+
+{include 0 VersoFourier.SquareWave}
 
 {include 0 VersoFourier.Heat}
 
