@@ -66,6 +66,24 @@ $`S_{2m-1}\!\left(\frac{\pi}{2m}\right) = \frac{2}{\pi} \int_0^\pi \sin s \cdot
 on $`(0, \pi]`, and $`\sin s / s` is bounded there.
 :::
 
+:::lemma_ "lem:si-pi-bound"
+$`1.8519 < \operatorname{Si}(\pi) < 1.8520`, so
+$`1.17897 < \frac{2}{\pi} \operatorname{Si}(\pi) < 1.17899`.
+{uses "def:sine-integral"}[]
+:::
+
+:::proof "lem:si-pi-bound"
+Integrating the Taylor series of $`\frac{\sin t}{t}` term by term gives
+$`\operatorname{Si}(x) = \sum_{k \ge 0} \frac{(-1)^k x^{2k+1}}{(2k+1)(2k+1)!}`.
+For $`0 < x \le 3.1416` the terms decrease in absolute value, so consecutive partial
+sums bracket the sum: $`s_7(x) \le \operatorname{Si}(x) \le s_6(x)`, where $`s_m`
+keeps the terms with $`k \le m`. Since $`\operatorname{Si}` increases on
+$`(0, \pi)`, the bounds $`3.14159 < \pi < 3.1416` give
+$`s_7(3.14159) \le \operatorname{Si}(\pi) \le s_6(3.1416)`, and these two rational
+numbers are about $`1.851937` and $`1.851938`. The bound on
+$`\frac{2}{\pi} \operatorname{Si}(\pi)` uses the same bounds on $`\pi`.
+:::
+
 :::theorem "thm:gibbs"
 %%%
 source := {
@@ -89,6 +107,6 @@ source := {
 %%%
 By {uses "lem:first-peak"}[], the maximum of $`S_{2m-1}` on $`(0, \pi)` is
 $`S_{2m-1}(\frac{\pi}{2m})`, and by {uses "lem:peak-limit"}[] it tends to
-$`\frac{2}{\pi} \operatorname{Si}(\pi)`. A certified numerical bound on
-$`\operatorname{Si}(\pi)` gives the decimal value.
+$`\frac{2}{\pi} \operatorname{Si}(\pi)`, and {uses "lem:si-pi-bound"}[] gives
+its decimal value and the $`8.95\%`.
 :::

@@ -22,13 +22,17 @@ This blueprint has two goals:
 - *The Gibbs phenomenon* ({bpref "thm:gibbs"}[]): the partial sums of the square
   wave overshoot its jump by about $`8.95\%`, however many terms they keep.
 
+The first chapter is a look at both goals before any proof: it runs Lean code in
+your browser to plot partial sums of the square wave and a cooling rod.
 The foundations, Fourier coefficients, orthonormality, $`L^2` convergence and
-Parseval's identity, are already in Mathlib, and the first chapter links to them.
+Parseval's identity, are already in Mathlib, and the Mathlib chapter links to them.
 The sine-series chapter turns them into the sine expansions both goals use, and the
 square-wave chapter applies them to the running example. The steps from Mathlib to
 $`1 + \frac{1}{9} + \frac{1}{25} + \cdots = \frac{\pi^2}{8}`
 ({bpref "cor:odd-basel"}[]), at the end of the square-wave chapter, are formalized.
 The steps from there to the goals are written in prose and are open.
+
+{include 0 FourierComputed}
 
 {include 0 VersoFourier.MathlibFourier}
 
@@ -39,8 +43,6 @@ The steps from there to the goals are written in prose and are open.
 {include 0 VersoFourier.Heat}
 
 {include 0 VersoFourier.Gibbs}
-
-{include 0 FourierComputed}
 
 {include 0 VersoFourier.Sources}
 

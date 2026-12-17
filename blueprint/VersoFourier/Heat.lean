@@ -19,8 +19,9 @@ goal is {bpref "thm:fourier-heat"}[]. Throughout, $`f \in L^2(0, \pi)` is real-v
 
 Fourier solves the same problem for a ring, where the conditions at the ends are
 periodic instead of zero (Article 240 of his book): there the series has cosines as
-well as sines, and each term decays like $`e^{-k^2 t}`. The source chips below point
-to that passage.
+well as sines, and each term decays like $`e^{-k^2 t}`. That version is
+{bpref "thm:fourier-ring"}[] at the end of the chapter, and its source chip points to
+Fourier's passage.
 
 :::definition "def:heat-problem"
 The *heat problem* with initial temperature $`f` asks for
@@ -31,12 +32,6 @@ $`u(\cdot, t) \to f` in $`L^2(0, \pi)` as $`t \to 0^+`.
 :::
 
 :::definition "def:heat-series"
-%%%
-source := {
-  document := "fourier-1822"
-  spans := #[{ page := "216", citation := "Art. 240" }]
-}
-%%%
 The *heat series* of $`f` is
 $`u(x, t) = \sum_{k \ge 1} b_k \, e^{-k^2 t} \sin kx`.
 {uses "def:sine-coefficients"}[]
@@ -94,12 +89,6 @@ dominated convergence.
 :::
 
 :::theorem "thm:fourier-heat"
-%%%
-source := {
-  document := "fourier-1822"
-  spans := #[{ page := "216", citation := "Art. 240" }]
-}
-%%%
 *Fourier's theorem (goal).* For every $`f \in L^2(0, \pi)`, the heat series of
 $`f` solves the heat problem.
 {uses "def:heat-problem"}[] {uses "def:heat-series"}[]
@@ -122,4 +111,26 @@ solves the heat problem with $`f \equiv 1`. The computed chapter plots it.
 Apply {uses "thm:fourier-heat"}[] to $`f \equiv 1`. By
 {uses "lem:constant-coefficients"}[] and {uses "lem:even-vanish"}[], its sine
 coefficients are $`\frac{4}{\pi k}` for odd $`k` and $`0` for even $`k`.
+:::
+
+:::theorem "thm:fourier-ring" (priority := "low") (effort := "medium")
+%%%
+source := {
+  document := "fourier-1822"
+  spans := #[{ page := "216", citation := "Art. 240" }]
+}
+%%%
+*Fourier's theorem for a ring.* For every $`f \in L^2(\mathbb{R} / 2\pi\mathbb{Z})`, the
+series $`u(x, t) = \sum_{n \in \mathbb{Z}} \hat f(n)\, e^{-n^2 t} e^{inx}` satisfies
+$`\partial_t u = \partial_x^2 u` for $`t > 0` and tends to $`f` in $`L^2` as
+$`t \to 0^+`.
+{uses "mathlib:fourier_coeff"}[]
+:::
+
+:::proof "thm:fourier-ring"
+The proof of {bpref "thm:fourier-heat"}[] applies with the full Fourier series in
+place of the sine series and without the odd extension: the expansion is
+{uses "mathlib:fourier_series_l2"}[], the bound on the coefficients comes from
+{uses "mathlib:parseval_identity"}[], and each term $`e^{-n^2 t} e^{inx}` solves the
+equation.
 :::

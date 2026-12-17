@@ -18,6 +18,9 @@ $$`\operatorname{sq}(x) \;=\; \frac{4}{\pi} \sum_{k\ \mathrm{odd}} \frac{\sin kx
    \;=\; \frac{4}{\pi}\Bigl(\sin x + \frac{\sin 3x}{3} + \frac{\sin 5x}{5} + \cdots\Bigr).`
 
 # Partial sums
+%%%
+tag := "computed-partial-sums"
+%%%
 
 The partial sum $`S_n` keeps the odd harmonics $`k \le n`. Run it for
 $`n = 1`, $`9`, $`49`: the sums converge, yet the overshoot next to the jump
@@ -90,6 +93,9 @@ public def fourierPlot (n : Nat) : CanvasView :=
 ```
 
 # The heat equation
+%%%
+tag := "computed-heat"
+%%%
 
 Fourier's reason: each sine mode is a solution of the heat equation
 $`\partial_t u = \partial_x^2 u` that simply decays, $`e^{-k^2 t} \sin kx`.
@@ -102,7 +108,7 @@ you, temperature up. Drag to orbit, scroll to zoom.
 
 ```leanRun (entry := heatSurface) (input := "25")
 /-- Rod temperature at `x ∈ [0, π]` and time `t` (`k ≤ n`). -/
-public def heat (n : Nat) (x t : Float) : Float := Id.run do
+public def rodTemperature (n : Nat) (x t : Float) : Float := Id.run do
   let pi := 3.141592653589793
   let mut u := 0.0
   for k in [1:n+1:2] do
@@ -119,10 +125,10 @@ public def heatSurface (n : Nat) : Scene3DView :=
     (Float.toUInt32 (255 * min 1 (max 0 x))).toUInt8
   let surface := Mesh3D.ofSurface 120 80
     (fun u v =>
-      let y := 1.4 * heat n (u * pi) (time v) - 0.6
+      let y := 1.4 * rodTemperature n (u * pi) (time v) - 0.6
       ⟨(u - 0.5) * 3.2, y, (0.5 - v) * 2.6⟩)
     (colorFn := some fun u v =>
-      let temp := heat n (u * pi) (time v)
+      let temp := rodTemperature n (u * pi) (time v)
       let r := byte (0.15 + 1.3 * temp)
       let g := byte (0.25 + 0.9 * temp * temp)
       let b := byte (0.85 - 1.1 * temp + 0.9 * temp * temp * temp)
@@ -136,3 +142,8 @@ public def heatSurface (n : Nat) : Scene3DView :=
       s!"Heat equation u(x, t) (k ≤ {n}). " ++
       "Near: t = 0 (square wave); far: t = 1.2" }
 ```
+
+The rest of this blueprint turns both pictures into theorems. It starts from the
+Fourier analysis already in Mathlib, moves to sine series and the square wave, and
+then breaks each goal, Fourier's theorem for the rod and the Gibbs phenomenon, into
+steps.

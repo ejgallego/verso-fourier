@@ -35,12 +35,12 @@ The blueprint also shows the Verso tooling at work:
 
 | File | Chapter | State |
 |---|---|---|
+| `computed/FourierComputed.lean` | Fourier series, computed | first look at both goals: runnable plots |
 | `blueprint/VersoFourier/MathlibFourier.lean` | Fourier analysis in Mathlib | complete: every node is a Mathlib declaration |
 | `blueprint/VersoFourier/SineSeries.lean` | Sine series | sine coefficients and Parseval formalized; the L² expansion in prose |
 | `blueprint/VersoFourier/SquareWave.lean` | The square wave | formalized through π²/8; `Float` Lean and Rust realizations; pointwise convergence kept as low-priority background |
-| `blueprint/VersoFourier/Heat.lean` | Goal: the heat equation | prose: the goal and its steps |
-| `blueprint/VersoFourier/Gibbs.lean` | Goal: the Gibbs phenomenon | prose: the goal and its steps |
-| `computed/FourierComputed.lean` | Fourier series, computed | runnable plots |
+| `blueprint/VersoFourier/Heat.lean` | Goal: the heat equation | prose: the goal, its steps, and Fourier's ring as a variant |
+| `blueprint/VersoFourier/Gibbs.lean` | Goal: the Gibbs phenomenon | prose: the goal and its steps, including the bound on Si(π) |
 | `blueprint/VersoFourier/Sources.lean` | Sources | source documents and bibliography |
 | `blueprint/VersoFourier.lean` | top-level file | goals, how the blueprint is built, progress summary, dependency graph |
 
