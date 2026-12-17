@@ -1,11 +1,12 @@
 import Lake
 open Lake DSL
 
--- Lean v4.37.0-rc2 stack. verso-run `main` and VersoBlueprint `v4.37.0` agree on
--- Verso, VIR, Cast and Rosetta; Mathlib v4.37.0-rc2 agrees on Plausible and ProofWidgets.
-require VersoBlueprint from git "https://github.com/leanprover/verso-blueprint" @ "6586cbbf9d5bf5d3e9d9515232ceaf4f516b86d5"
-require verso_run from git "https://github.com/ejgallego/verso-run" @ "f9951cdf5ca65fa42b9dae05e2de4a17ebf7f59e"
-require subverso from git "https://github.com/leanprover/subverso" @ "afe54f502fc65cbb8a970a5fc76b64d1ca5a4c7e"
+-- Lean v4.37.0-rc2 stack. verso-run `main` and VersoBlueprint `v4.37.0` agree on VIR
+-- and Rosetta; Verso and Cast resolve to verso-run's newer pins, which need the SubVerso
+-- pinned here. Mathlib v4.37.0-rc2 agrees on Plausible and ProofWidgets.
+require VersoBlueprint from git "https://github.com/leanprover/verso-blueprint" @ "4310f313af3a10c9925c35a2174d62cbb2ff5f9a"
+require verso_run from git "https://github.com/ejgallego/verso-run" @ "920b955a5607f75829c2c9a7646c49eb23696109"
+require subverso from git "https://github.com/leanprover/subverso" @ "c0ab2360a335e07b4946d70f641e9c23fbbf3ab0"
 require mathlib from git "https://github.com/leanprover-community/mathlib4" @ "0c200c9b54fe785fbaeea52be8f47c60245788bc"
 
 package «verso-fourier» where
