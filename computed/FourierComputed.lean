@@ -14,7 +14,7 @@ In 1807 Joseph Fourier claimed that _any_ periodic function is a sum of sines
 and cosines. He needed it to solve the heat equation. For the square wave
 $`\operatorname{sq}(x) = \operatorname{sgn}(\sin x)` the claim reads
 
-$$`\operatorname{sq}(x) \;=\; \frac{4}{\pi} \sum_{k\ \mathrm{odd}} \frac{\sin kx}{k}
+$$`\operatorname{sq}(x) \;=\; \frac{4}{\pi} \sum_{k \ge 1,\ k\ \mathrm{odd}} \frac{\sin kx}{k}
    \;=\; \frac{4}{\pi}\Bigl(\sin x + \frac{\sin 3x}{3} + \frac{\sin 5x}{5} + \cdots\Bigr).`
 
 # Partial sums
@@ -28,7 +28,8 @@ never goes away. That is the Gibbs phenomenon.
 
 ```leanRun (entry := fourierPlot) (input := "9")
 public def squareWave (x : Float) : Float :=
-  if Float.sin x ≥ 0 then 1 else -1
+  let s := Float.sin x
+  if s > 0 then 1 else if s < 0 then -1 else 0
 
 /-- `S_n(x)`: sum of `4/(πk) · sin(kx)` over odd `k ≤ n`. -/
 public def partialSum (n : Nat) (x : Float) : Float := Id.run do
@@ -52,14 +53,13 @@ public def fourierPlot (n : Nat) : CanvasView :=
   -- plot coordinates: x ∈ [-π, π], y ∈ [-1.5, 1.5]
   let px (x : Float) := 40 + (x + pi) / (2 * pi) * (w - 60)
   let py (y : Float) := h / 2 - y * (h - 60) / 3
-  let samples := 1200
+  let samples := max 1200 (16 * n)
   let curve (f : Float → Float) : Array CanvasPoint :=
     (Array.range (samples + 1)).map fun i =>
       let x := -pi + 2 * pi * i.toFloat / samples.toFloat
       ⟨px x, py (f x)⟩
-  let peak := (Array.range (samples + 1)).foldl (init := 0.0)
-    fun m i =>
-      max m (partialSum n (pi * i.toFloat / samples.toFloat))
+  -- the largest value on (0, π) is at π / (2m), where n = 2m - 1 or 2m
+  let peak := partialSum n (pi / (2 * ((n + 1) / 2)).toFloat)
   let grid := CanvasColor.rgba 255 255 255 28
   let axis := CanvasColor.rgba 255 255 255 150
   let label := CanvasColor.rgb 170 184 204
@@ -101,10 +101,10 @@ Fourier's reason: each sine mode is a solution of the heat equation
 $`\partial_t u = \partial_x^2 u` that simply decays, $`e^{-k^2 t} \sin kx`.
 A rod at temperature 1 whose ends are held at 0 therefore cools as
 
-$$`u(x, t) \;=\; \frac{4}{\pi} \sum_{k\ \mathrm{odd}} \frac{e^{-k^2 t}}{k} \sin kx .`
+$$`u(x, t) \;=\; \frac{4}{\pi} \sum_{k \ge 1,\ k\ \mathrm{odd}} \frac{e^{-k^2 t}}{k} \sin kx .`
 
-The surface below is $`u(x, t)`: position along the rod, time going away from
-you, temperature up. Drag to orbit, scroll to zoom.
+The surface below plots this sum truncated to odd $`k \le n`: position along the
+rod, time going away from you, temperature up. Drag to orbit, scroll to zoom.
 
 ```leanRun (entry := heatSurface) (input := "25")
 /-- Rod temperature at `x ∈ [0, π]` and time `t` (`k ≤ n`). -/

@@ -9,8 +9,8 @@ Fourier series, with two goals. The rendered site is at
   u(x, t) = Σ bₖ e^(−k²t) sin kx solves the heat equation on a rod whose ends
   are held at 0, and tends to the initial temperature in L² as t → 0⁺.
 - **The Gibbs phenomenon** (`thm:gibbs`): the partial sums of the square wave
-  overshoot its jump by (2/π)·Si(π) − 1 ≈ 0.179, about 8.95% of the jump,
-  however many terms they keep.
+  overshoot their jump, and as they keep more terms the overshoot tends to
+  (2/π)·Si(π) − 1 ≈ 0.179, about 8.95% of the jump, instead of vanishing.
 
 The foundations (Fourier coefficients, orthonormality, L² convergence,
 Parseval's identity) are already in Mathlib, and the Mathlib chapter links to
@@ -27,7 +27,8 @@ The blueprint also shows the Verso tooling at work:
   carry `@[blueprint "label"]` attributes that attach them to the nodes of the
   chapters, and `autoDeps` infers the graph edges between them from the proofs.
 - **Several realizations per node.** The square wave and its partial sums also
-  have `Float` Lean code, which runs in the browser, and a Rust version.
+  have `Float` Lean code, close to the code that runs in the browser, and the
+  partial sum has a Rust version.
 - **Sources and citations.** Nodes taken from Fourier's book or from the papers
   on the Gibbs phenomenon carry source chips; the papers are in a bibliography.
 

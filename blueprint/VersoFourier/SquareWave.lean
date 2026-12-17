@@ -15,7 +15,7 @@ tag := "square-wave"
 
 The running example is the simplest discontinuous function, the square wave.
 Its sine coefficients have closed forms, so its partial sums can be computed, plotted
-and reimplemented. They also give the first formalized result of the blueprint,
+and reimplemented. They also give a formalized result,
 $`1 + \frac{1}{9} + \frac{1}{25} + \cdots = \frac{\pi^2}{8}` ({bpref "cor:odd-basel"}[]),
 and the partial sums lead to the Gibbs chapter.
 
@@ -23,9 +23,9 @@ Several nodes here have more than one realization. The Lean panel inside each no
 shows its formal realization over the reals: a declaration of the `FourierFormal`
 library, attached to the node by an `@[blueprint "…"]` attribute. The graph edges
 between these declarations are inferred from their proofs. The panels titled
-"Lean code for…" further down are a second realization on `Float` and `Int`, which
-the computed chapter runs in the browser, and the partial sum also has a Rust
-version.
+"Lean code for…" further down are a second realization on `Float` and `Int`, close to
+the code the computed chapter runs in the browser, and the partial sum also has a
+Rust version.
 
 :::definition "def:square-wave"
 The *square wave* is the $`2\pi`-periodic function
@@ -60,8 +60,9 @@ $`0` for even $`k`.
 :::
 
 :::lemma_ "lem:even-vanish"
-Only odd harmonics appear: $`c_{2k} = 0` and $`c_{2k+1} = 4` for every $`k`, so
-$`b_{2k} = 0` and $`b_{2k+1} = \frac{4}{\pi (2k + 1)}`.
+Only odd harmonics appear: $`c_{2k} = 0` and $`c_{2k+1} = 4` for every
+$`k \in \mathbb{N}`, so $`b_{2k} = 0` for $`k \ge 1` and
+$`b_{2k+1} = \frac{4}{\pi (2k + 1)}` for $`k \ge 0`.
 {uses "def:coefficients"}[]
 :::
 
@@ -93,19 +94,19 @@ Sine coefficients only integrate over $`(0, \pi)`, where
 :::
 
 :::corollary "cor:odd-basel"
-$`\sum_{k\ \mathrm{odd}} \frac{1}{k^2} = \frac{\pi^2}{8}`.
+$`\sum_{k \ge 1,\ k\ \mathrm{odd}} \frac{1}{k^2} = \frac{\pi^2}{8}`.
 :::
 
 :::proof "cor:odd-basel"
 By {uses "lem:constant-coefficients"}[] and {uses "lem:even-vanish"}[], the sine
 coefficients of $`f \equiv 1` are $`b_k = \frac{4}{\pi k}` for odd $`k` and $`0`
 otherwise. Then {uses "lem:sine-parseval"}[] reads
-$`\sum_{k\ \mathrm{odd}} \frac{16}{\pi^2 k^2} = \frac{2}{\pi} \cdot \pi = 2`.
+$`\sum_{k \ge 1,\ k\ \mathrm{odd}} \frac{16}{\pi^2 k^2} = \frac{2}{\pi} \cdot \pi = 2`.
 :::
 
 :::definition "def:partial-sum"
 The *partial sum* keeps the harmonics up to $`n`:
-$`S_n(x) = \sum_{k \le n,\ k\ \mathrm{odd}} \frac{4}{\pi k} \sin kx`.
+$`S_n(x) = \sum_{1 \le k \le n,\ k\ \mathrm{odd}} \frac{4}{\pi k} \sin kx`.
 {uses "def:coefficients"}[]
 :::
 
@@ -124,9 +125,10 @@ pub fn partial_sum(n: u32, x: f64) -> f64 {
 ```
 
 ```lean "def:square-wave"
-/-- Sign of the square wave: `+1` on `(0, π)`, `-1` on `(-π, 0)`. -/
+/-- Sign of the square wave: `+1` on `(0, π)`, `-1` on `(-π, 0)`, `0` where `sin x = 0`. -/
 def squareWaveSign (x : Float) : Int :=
-  if Float.sin x ≥ 0 then 1 else -1
+  let s := Float.sin x
+  if s > 0 then 1 else if s < 0 then -1 else 0
 ```
 
 ```lean "def:coefficients"
@@ -173,12 +175,14 @@ the square wave: $`S_n(x) \to \operatorname{sq}(x)`.
 :::
 
 :::proof "thm:fourier-square"
-The square wave is piecewise smooth, and {uses "lem:even-vanish"}[] identifies
-$`S_n` with its Fourier partial sums, so this is a case of Dirichlet's theorem on
+The square wave is odd and piecewise smooth, so its Fourier series has no constant
+or cosine terms, and {uses "lem:even-vanish"}[] gives its sine coefficients. So
+$`S_n` is its Fourier partial sum, so this is a case of Dirichlet's theorem on
 the pointwise convergence of Fourier series.
 :::
 
-Fourier states this convergence and leaves the proof to the reader; the first proof,
+Fourier asserts this convergence in Article 177 and returns to the series in later
+articles, but without a proof by modern standards; the first rigorous proof,
 for a class of functions that includes the square wave, is {Informal.citet dirichlet1829}[].
 This blueprint keeps the theorem as background, marked low priority: neither goal
 needs it, and the Gibbs chapter studies the partial sums near the jump directly.

@@ -21,9 +21,10 @@ Mathlib Fourier Theory
 :::
 
 :::definition "mathlib:fourier_coeff" (parent := "mathlib_fourier") (lean := "AddCircle.fourierCoeff")
-For a period $`T > 0`, an integer frequency $`n \in \mathbb{Z}`, and a function
-$`f : \mathbb{R}/T\mathbb{Z} \to E`, the $`n`-th _Fourier coefficient_ of $`f` is
-$$`\hat{f}(n) = \int_{\mathbb{R}/T\mathbb{Z}} e^{-2\pi i n t / T}\, f(t)\, d\mu(t),`
+For a period $`T > 0`, an integer frequency $`n \in \mathbb{Z}`, a complex Banach
+space $`E`, and a function $`f : \mathbb{R}/T\mathbb{Z} \to E`, the $`n`-th
+_Fourier coefficient_ of $`f` is the Bochner integral
+$$`\hat{f}(n) = \int_{\mathbb{R}/T\mathbb{Z}} e^{-2\pi i n t / T} \cdot f(t)\, d\mu(t),`
 where $`\mu` is the normalized Haar measure on the additive circle `AddCircle T`.
 :::
 
@@ -90,6 +91,8 @@ uniformly to $`f` on $`\mathbb{R}/T\mathbb{Z}`.
 :::
 
 :::proof "mathlib:fourier_series_uniform"
-Combines uniform absolute convergence with the $`L^2` limit {uses "mathlib:fourier_series_l2"}[].
+Combines uniform absolute convergence with the $`L^2` limit {uses "mathlib:fourier_series_l2"}[]:
+the uniform sum is continuous and equals $`f` almost everywhere, and two continuous
+functions that agree almost everywhere for the Haar measure agree everywhere.
 Verified in Mathlib as `AddCircle.hasSum_fourier_series_of_summable`.
 :::

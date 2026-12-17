@@ -28,7 +28,7 @@ lemma integral_sin_nat_mul (k : ℕ) (hk : k ≠ 0) :
     mul_zero, Real.cos_zero, Real.cos_nat_mul_pi, smul_eq_mul]
   field_simp
 
-/-- On `[0, π]` the square wave only switches the sign of `sin (k x)` where it vanishes. -/
+/-- On `[0, π]`, multiplying `sin (k x)` by the square wave leaves it unchanged. -/
 lemma squareWave_mul_sin (k : ℕ) {x : ℝ} (hx : x ∈ uIcc 0 π) :
     squareWave x * Real.sin (k * x) = Real.sin (k * x) := by
   rw [uIcc_of_le pi_pos.le] at hx

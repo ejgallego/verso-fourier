@@ -19,13 +19,15 @@ goal is {bpref "thm:fourier-heat"}[]. Throughout, $`f \in L^2(0, \pi)` is real-v
 
 Fourier solves the same problem for a ring, where the conditions at the ends are
 periodic instead of zero (Article 240 of his book): there the series has cosines as
-well as sines, and each term decays like $`e^{-k^2 t}`. That version is
+well as sines, each nonconstant mode decays like $`e^{-k^2 t}`, and the mean stays
+constant. That version is
 {bpref "thm:fourier-ring"}[] at the end of the chapter, and its source chip points to
 Fourier's passage.
 
 :::definition "def:heat-problem"
-The *heat problem* with initial temperature $`f` asks for
-$`u : [0, \pi] \times (0, \infty) \to \mathbb{R}` such that
+The *heat problem* with initial temperature $`f` asks for a continuous
+$`u : [0, \pi] \times (0, \infty) \to \mathbb{R}`, twice continuously differentiable
+in $`x` and once in $`t` on $`(0, \pi) \times (0, \infty)`, such that
 $`\partial_t u = \partial_x^2 u` on $`(0, \pi) \times (0, \infty)`,
 $`u(0, t) = u(\pi, t) = 0` for every $`t > 0`, and
 $`u(\cdot, t) \to f` in $`L^2(0, \pi)` as $`t \to 0^+`.
@@ -81,7 +83,10 @@ $`\| u(\cdot, t) - f \|_{L^2(0, \pi)} \to 0` as $`t \to 0^+`.
 :::
 
 :::proof "lem:heat-initial"
-The sine coefficients of $`u(\cdot, t) - f` are $`b_k (e^{-k^2 t} - 1)`, so by
+For $`t > 0` the heat series converges uniformly in $`x` by
+{uses "lem:heat-uniform"}[], so it can be integrated against $`\sin jx` term by
+term, and by orthogonality of the sines the sine coefficients of $`u(\cdot, t)` are
+$`b_k e^{-k^2 t}`. Those of $`u(\cdot, t) - f` are $`b_k (e^{-k^2 t} - 1)`, so by
 {uses "lem:sine-expansion"}[] and {uses "lem:sine-parseval"}[],
 $`\| u(\cdot, t) - f \|^2 = \frac{\pi}{2} \sum_{k \ge 1} b_k^2 (1 - e^{-k^2 t})^2`.
 Each term tends to $`0` and is at most $`b_k^2`, which is summable; conclude by
@@ -102,8 +107,9 @@ $`L^2(0, \pi)` as $`t \to 0^+`.
 
 :::theorem "thm:heat-square"
 *A rod cooling from temperature 1.* The function
-$`u(x, t) = \sum_{k\ \mathrm{odd}} \frac{4}{\pi k} e^{-k^2 t} \sin kx`
-solves the heat problem with $`f \equiv 1`. The computed chapter plots it.
+$`u(x, t) = \sum_{k \ge 1,\ k\ \mathrm{odd}} \frac{4}{\pi k} e^{-k^2 t} \sin kx`
+solves the heat problem with $`f \equiv 1`. The computed chapter plots its truncation
+to odd $`k \le n`.
 {uses "def:heat-problem"}[]
 :::
 

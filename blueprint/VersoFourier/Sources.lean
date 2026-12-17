@@ -44,7 +44,7 @@ kind := .text
 :::
 
 The Gibbs phenomenon was found by {Informal.citet wilbraham1848}[] half a century before
-{Informal.citet gibbs1898}[] and {Informal.citet gibbs1899}[] described it; {Informal.citet hewitt1979}[]
+{Informal.citet gibbs1899}[] described the overshoot, correcting {Informal.citet gibbs1898}[]; {Informal.citet hewitt1979}[]
 tell the story. Pointwise convergence at points of continuity, for functions like
 the square wave, is due to {Informal.citet dirichlet1829}[].
 

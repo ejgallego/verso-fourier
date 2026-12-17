@@ -20,7 +20,8 @@ This blueprint has two goals:
   initial temperature in $`L^2(0, \pi)`, the sine series with decaying coefficients
   solves the heat equation on a rod whose ends are held at $`0`.
 - *The Gibbs phenomenon* ({bpref "thm:gibbs"}[]): the partial sums of the square
-  wave overshoot its jump by about $`8.95\%`, however many terms they keep.
+  wave overshoot their jump, and as they keep more terms the overshoot tends to about
+  $`8.95\%` of the jump instead of vanishing.
 
 The first chapter is a look at both goals before any proof: it runs Lean code in
 your browser to plot partial sums of the square wave and a cooling rod.

@@ -13,14 +13,17 @@ tag := "gibbs"
 %%%
 
 Next to the jump of the square wave, the partial sums overshoot, and the overshoot
-does not shrink as more terms are added: the plot in the computed chapter shows
-about $`9\%` of the jump for every $`n`. The goal of this chapter is
+does not vanish as more terms are added: in the plot of the computed chapter it
+settles near $`9\%` of the jump as $`n` grows. The goal of this chapter is
 {bpref "thm:gibbs"}[], which computes the limit exactly. Since $`S_{2m} = S_{2m-1}`,
 it is enough to study $`S_{2m-1}`.
 
 The phenomenon is named after {Informal.citet gibbs1899}[], who corrected his earlier letter
 {Informal.citet gibbs1898}[] to describe the overshoot, but {Informal.citet wilbraham1848}[] had
-already computed it; see {Informal.citet hewitt1979}[] for the history.
+already computed it; see {Informal.citet hewitt1979}[] for the history. Gibbs's letter
+treats the sawtooth $`x = 2(\sin x - \frac{1}{2} \sin 2x + \frac{1}{3} \sin 3x - \cdots)`
+on $`(-\pi, \pi)`, whose overshoot is the same fraction of its jump; this chapter states
+the square-wave version.
 
 :::definition "def:sine-integral"
 The *sine integral* is $`\operatorname{Si}(x) = \int_0^x \frac{\sin t}{t} \, dt`.
@@ -40,8 +43,8 @@ $`\frac{\sin 2mx}{2 \sin x}`.
 :::
 
 :::lemma_ "lem:first-peak"
-On $`(0, \pi)` the maximum of $`S_{2m-1}` is attained at $`x = \frac{\pi}{2m}`
-(and at $`\pi - \frac{\pi}{2m}`).
+For every integer $`m \ge 1`, on $`(0, \pi)` the maximum of $`S_{2m-1}` is attained
+at $`x = \frac{\pi}{2m}` (and at $`\pi - \frac{\pi}{2m}`).
 {uses "def:partial-sum"}[]
 :::
 
@@ -67,7 +70,7 @@ on $`(0, \pi]`, and $`\sin s / s` is bounded there.
 :::
 
 :::lemma_ "lem:si-pi-bound"
-$`1.8519 < \operatorname{Si}(\pi) < 1.8520`, so
+$`1.85193 < \operatorname{Si}(\pi) < 1.85195`, so
 $`1.17897 < \frac{2}{\pi} \operatorname{Si}(\pi) < 1.17899`.
 {uses "def:sine-integral"}[]
 :::
@@ -75,13 +78,15 @@ $`1.17897 < \frac{2}{\pi} \operatorname{Si}(\pi) < 1.17899`.
 :::proof "lem:si-pi-bound"
 Integrating the Taylor series of $`\frac{\sin t}{t}` term by term gives
 $`\operatorname{Si}(x) = \sum_{k \ge 0} \frac{(-1)^k x^{2k+1}}{(2k+1)(2k+1)!}`.
-For $`0 < x \le 3.1416` the terms decrease in absolute value, so consecutive partial
+For $`0 < x \le \pi` the terms decrease in absolute value, so consecutive partial
 sums bracket the sum: $`s_7(x) \le \operatorname{Si}(x) \le s_6(x)`, where $`s_m`
-keeps the terms with $`k \le m`. Since $`\operatorname{Si}` increases on
-$`(0, \pi)`, the bounds $`3.14159 < \pi < 3.1416` give
-$`s_7(3.14159) \le \operatorname{Si}(\pi) \le s_6(3.1416)`, and these two rational
-numbers are about $`1.851937` and $`1.851938`. The bound on
-$`\frac{2}{\pi} \operatorname{Si}(\pi)` uses the same bounds on $`\pi`.
+keeps the terms with $`k \le m`. Let $`a = 3.14159`, so that
+$`0 < \pi - a < 0.00001`. The integrand $`\frac{\sin t}{t}` lies in $`[0, 1]` on
+$`[a, \pi]`, so
+$`s_7(a) \le \operatorname{Si}(a) \le \operatorname{Si}(\pi) \le \operatorname{Si}(a) + 0.00001 \le s_6(a) + 0.00001`,
+and these two rational numbers are about $`1.851937` and $`1.851949`. Dividing by
+$`\frac{\pi}{2}` with $`a < \pi < 3.1416` gives the bound on
+$`\frac{2}{\pi} \operatorname{Si}(\pi)`.
 :::
 
 :::theorem "thm:gibbs"
@@ -94,7 +99,8 @@ source := {
 *Gibbs phenomenon (goal).* $`\max_{0 < x < \pi} S_n(x) \to \frac{2}{\pi}
 \operatorname{Si}(\pi) \approx 1.17898` as $`n \to \infty`. The overshoot above
 $`1` is about $`8.95\%` of the jump $`2`, so the convergence of $`S_n` to the
-square wave is not uniform near $`0`, unlike {bpref "thm:fourier-square"}[].
+square wave is not uniform near $`0`; {bpref "thm:fourier-square"}[] only gives
+pointwise convergence.
 {uses "def:partial-sum"}[] {uses "def:sine-integral"}[]
 :::
 
