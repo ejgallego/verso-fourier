@@ -14,9 +14,11 @@ Fourier series, with two goals. The rendered site is at
 
 The foundations (Fourier coefficients, orthonormality, L² convergence,
 Parseval's identity) are already in Mathlib, and the Mathlib chapter links to
-them. The steps between them and the goals are written in prose. The first of
-them are formalized: Parseval's identity for sine series, the coefficients of the
-square wave, and 1 + 1/9 + 1/25 + ⋯ = π²/8 (`cor:odd-basel`). The rest are open.
+them. The steps between them and the goals are written in prose, and every one
+has a Lean statement in `formal/`. The first are proved: Parseval's identity for
+sine series, the coefficients of the square wave, and 1 + 1/9 + 1/25 + ⋯ = π²/8
+(`cor:odd-basel`). Both goals are proved from their lemmas, as are the boundary
+conditions and the cooling rod; the analytic lemmas are open (`sorry`).
 The page also runs Lean in the reader's browser: partial sums of the square wave
 on a canvas and the heat equation as a 3D surface, through
 [verso-run](https://github.com/ejgallego/verso-run).
@@ -38,17 +40,19 @@ The blueprint also shows the Verso tooling at work:
 |---|---|---|
 | `computed/FourierComputed.lean` | Fourier series, computed | first look at both goals: runnable plots |
 | `blueprint/VersoFourier/MathlibFourier.lean` | Fourier analysis in Mathlib | complete: every node is a Mathlib declaration |
-| `blueprint/VersoFourier/SineSeries.lean` | Sine series | sine coefficients and Parseval formalized; the L² expansion in prose |
+| `blueprint/VersoFourier/SineSeries.lean` | Sine series | sine coefficients and Parseval formalized; the L² expansion stated |
 | `blueprint/VersoFourier/SquareWave.lean` | The square wave | formalized through π²/8; `Float` Lean and Rust realizations; pointwise convergence kept as low-priority background |
-| `blueprint/VersoFourier/Heat.lean` | Goal: the heat equation | prose: the goal, its steps, and Fourier's ring as a variant |
-| `blueprint/VersoFourier/Gibbs.lean` | Goal: the Gibbs phenomenon | prose: the goal and its steps, including the bound on Si(π) |
+| `blueprint/VersoFourier/Heat.lean` | Goal: the heat equation | every node stated in Lean; the goal, the PDE and boundary step, and the cooling rod proved from the open analytic lemmas; Fourier's ring as a variant |
+| `blueprint/VersoFourier/Gibbs.lean` | Goal: the Gibbs phenomenon | every node stated in Lean; the goal proved from the open peak lemmas; the bound on Si(π) |
 | `blueprint/VersoFourier/Sources.lean` | Sources | source documents and bibliography |
 | `blueprint/VersoFourier.lean` | top-level file | goals, how the blueprint is built, progress summary, dependency graph |
 
 | File | Formal layer |
 |---|---|
 | `formal/FourierFormal/SineSeries.lean` | sine coefficients, the odd extension, Parseval's identity for sine series |
-| `formal/FourierFormal/SquareWave.lean` | the square wave, its coefficients, those of the constant function, π²/8 |
+| `formal/FourierFormal/SquareWave.lean` | the square wave, its coefficients, those of the constant function, π²/8, the partial sums |
+| `formal/FourierFormal/Heat.lean` | the heat problem and heat series, the steps of Fourier's theorem, the cooling rod, the ring |
+| `formal/FourierFormal/Gibbs.lean` | the sine integral, the peak lemmas, the bound on Si(π), the Gibbs phenomenon |
 
 `VersoFourierMain.lean` renders the site; `resources/FourierResources.lean`
 embeds the browser runtime for the runnable chapter.

@@ -19,7 +19,7 @@ an odd $`2\pi`-periodic function $`F`, whose Fourier series pairs the frequencie
 $`k` and $`-k` into $`\sin kx`. Throughout, $`f \in L^2(0, \pi)` is real-valued.
 
 The definition and Parseval's identity are formalized in `FourierFormal`; the $`L^2`
-expansion is still in prose.
+expansion has a Lean statement whose proof is still open.
 
 :::definition "def:sine-coefficients"
 %%%

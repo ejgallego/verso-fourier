@@ -99,4 +99,15 @@ theorem odd_basel : HasSum (fun k : ℕ => 1 / (2 * k + 1 : ℝ) ^ 2) (π ^ 2 / 
     ring
   · ring
 
+/-- The partial sum `S_n(x) = ∑_{k ≤ n} b_k sin (k x)`; only odd `k` contribute. -/
+@[blueprint "def:partial-sum" (docstring := false)]
+noncomputable def partialSum (n : ℕ) (x : ℝ) : ℝ :=
+  ∑ k ∈ Finset.range (n + 1), squareCoeff k * Real.sin (k * x)
+
+/-- Away from the jumps, the partial sums converge to the square wave. -/
+@[blueprint "thm:fourier-square" (docstring := false)]
+theorem partialSum_tendsto {x : ℝ} (hx : ∀ m : ℤ, x ≠ m * π) :
+    Filter.Tendsto (fun n => partialSum n x) Filter.atTop (nhds (squareWave x)) := by
+  sorry
+
 end FourierFormal

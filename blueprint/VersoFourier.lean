@@ -31,7 +31,8 @@ The sine-series chapter turns them into the sine expansions both goals use, and 
 square-wave chapter applies them to the running example. The steps from Mathlib to
 $`1 + \frac{1}{9} + \frac{1}{25} + \cdots = \frac{\pi^2}{8}`
 ({bpref "cor:odd-basel"}[]), at the end of the square-wave chapter, are formalized.
-The steps from there to the goals are written in prose and are open.
+Beyond that point every node has a Lean statement, and both goals are proved from
+their lemmas; the analytic lemmas themselves are open, and the graph shows which.
 
 {include 0 FourierComputed}
 

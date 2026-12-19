@@ -18,6 +18,10 @@ settles near $`9\%` of the jump as $`n` grows. The goal of this chapter is
 {bpref "thm:gibbs"}[], which computes the limit exactly. Since $`S_{2m} = S_{2m-1}`,
 it is enough to study $`S_{2m-1}`.
 
+Every node of the chapter has a Lean statement in `FourierFormal`, and the goal is
+proved from the two peak lemmas; those lemmas, the integral formula and the numerical
+bound are open.
+
 The phenomenon is named after {Informal.citet gibbs1899}[], who corrected his earlier letter
 {Informal.citet gibbs1898}[] to describe the overshoot, but {Informal.citet wilbraham1848}[] had
 already computed it; see {Informal.citet hewitt1979}[] for the history. Gibbs's letter
@@ -111,7 +115,8 @@ source := {
   spans := #[{ page := "198", citation := "pp. 198–201" }]
 }
 %%%
-By {uses "lem:first-peak"}[], the maximum of $`S_{2m-1}` on $`(0, \pi)` is
+Since $`S_{2m} = S_{2m-1}` by {uses "lem:even-vanish"}[], it is enough to follow
+$`S_{2m-1}`. By {uses "lem:first-peak"}[], its maximum on $`(0, \pi)` is
 $`S_{2m-1}(\frac{\pi}{2m})`, and by {uses "lem:peak-limit"}[] it tends to
 $`\frac{2}{\pi} \operatorname{Si}(\pi)`, and {uses "lem:si-pi-bound"}[] gives
 its decimal value and the $`8.95\%`.

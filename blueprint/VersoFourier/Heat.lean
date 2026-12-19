@@ -17,6 +17,10 @@ theorem for a rod of length $`\pi` whose ends are held at temperature $`0`, and
 breaks the proof into steps that use the sine series of the previous chapters. The
 goal is {bpref "thm:fourier-heat"}[]. Throughout, $`f \in L^2(0, \pi)` is real-valued.
 
+Every node of the chapter has a Lean statement in `FourierFormal`. The goal, the
+boundary conditions and the cooling rod are already proved from the lemmas they use;
+the analytic lemmas, uniform bounds, smoothness and the initial condition, are open.
+
 Fourier solves the same problem for a ring, where the conditions at the ends are
 periodic instead of zero (Article 240 of his book): there the series has cosines as
 well as sines, each nonconstant mode decays like $`e^{-k^2 t}`, and the mean stays
@@ -27,7 +31,7 @@ Fourier's passage.
 :::definition "def:heat-problem"
 The *heat problem* with initial temperature $`f` asks for a continuous
 $`u : [0, \pi] \times (0, \infty) \to \mathbb{R}`, twice continuously differentiable
-in $`x` and once in $`t` on $`(0, \pi) \times (0, \infty)`, such that
+on $`(0, \pi) \times (0, \infty)`, such that
 $`\partial_t u = \partial_x^2 u` on $`(0, \pi) \times (0, \infty)`,
 $`u(0, t) = u(\pi, t) = 0` for every $`t > 0`, and
 $`u(\cdot, t) \to f` in $`L^2(0, \pi)` as $`t \to 0^+`.
@@ -42,7 +46,8 @@ $`u(x, t) = \sum_{k \ge 1} b_k \, e^{-k^2 t} \sin kx`.
 :::lemma_ "lem:heat-uniform"
 For every $`t_0 > 0` and all $`i, j \ge 0`, the series obtained by applying
 $`\partial_t^i \partial_x^j` to each term of the heat series converges uniformly on
-$`[0, \pi] \times [t_0, \infty)`.
+$`\mathbb{R} \times [t_0, \infty)`: its $`k`-th term is bounded there by $`M_k`, with
+$`\sum_k M_k < \infty`.
 {uses "def:heat-series"}[]
 :::
 
@@ -54,7 +59,8 @@ is summable in $`k`; conclude with the Weierstrass M-test.
 
 :::lemma_ "lem:heat-smooth"
 The heat series defines a function that is $`C^\infty` on
-$`[0, \pi] \times (0, \infty)`, and its derivatives are the termwise derivatives.
+$`\mathbb{R} \times (0, \infty)`, and $`\partial_t u` and $`\partial_x^2 u` are the sums
+of the termwise derivatives.
 {uses "def:heat-series"}[]
 :::
 
@@ -100,8 +106,9 @@ $`f` solves the heat problem.
 :::
 
 :::proof "thm:fourier-heat"
-By {uses "lem:heat-pde"}[], the heat series satisfies the equation and the boundary
-conditions for $`t > 0`, and by {uses "lem:heat-initial"}[] it tends to $`f` in
+By {uses "lem:heat-smooth"}[], the heat series is continuous and twice continuously
+differentiable for $`t > 0`. By {uses "lem:heat-pde"}[], it satisfies the equation and
+the boundary conditions, and by {uses "lem:heat-initial"}[] it tends to $`f` in
 $`L^2(0, \pi)` as $`t \to 0^+`.
 :::
 

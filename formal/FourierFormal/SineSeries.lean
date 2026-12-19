@@ -185,4 +185,13 @@ theorem sine_parseval (f : ℝ → ℝ) (hf : MemLp f 2 (volume.restrict (Ioc 0 
   rw [← hasSum_nat_add_iff' 1] at hall
   simpa [sineCoeff] using hall
 
+/-- **Sine expansion.** If `f ∈ L²(0, π)`, then `f = ∑_{k ≥ 1} b_k sin (k x)` in
+`L²(0, π)`. -/
+@[blueprint "lem:sine-expansion" (docstring := false)]
+theorem sine_expansion (f : ℝ → ℝ) (hf : MemLp f 2 (volume.restrict (Ioc 0 π))) :
+    Filter.Tendsto (fun n : ℕ => eLpNorm (fun x => f x - ∑ k ∈ Finset.range n,
+        sineCoeff f (k + 1) * Real.sin ((k + 1 : ℕ) * x)) 2 (volume.restrict (Ioc 0 π)))
+      Filter.atTop (nhds 0) := by
+  sorry
+
 end FourierFormal
